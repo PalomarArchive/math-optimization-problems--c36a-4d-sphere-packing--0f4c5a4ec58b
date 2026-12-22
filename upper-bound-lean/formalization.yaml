@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper bound Delta_4 <= 627283/1000000 for 4D sphere packing (C_36a)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization of a coupled
+    2-point, 3-point, and 4-point (Bachoc-Vallentin on the S^3 link) Putinar
+    sum-of-squares certificate proving Delta_4 <= 627283 / 1000000 = 0.627283
+    for the sphere packing density in R^4 (teorth/optimizationproblems constant 36a).
+    Under the scale r_0 = sqrt(9 / (2 pi)), chosen so that 2 pi r_0^2 = 9 and
+    vol(B_{r_0/2}) = 81/128 are rational, all eight analytic domains
+    (C0, C1, C2_seg0, C2_seg1, S_far, S_mid, S_in, D_BV) are reduced to exact
+    integer Stieltjes, Lukacs, and 3D Chebyshev Putinar identities verified
+    directly in the Lean 4.36.0 kernel under standard axioms only.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "math.CA"
+  msc2020:
+    - "52C17"
+    - "90C22"
+    - "42B10"
+
+sources:
+  - title: "Coupled 2-Point, 3-Point, and 4-Point (S^3 Link) Putinar SOS Upper Bound on 4D Sphere Packing Density (Delta_4 <= 627283/1000000)"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    location: "Solution.lean: SpherePacking4DC36a.spherePackingDensity4D_upper_bound"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formal proof of spherePackingDensity4D <= ENNReal.ofReal (targetUpperBound : ℝ)
+      via periodic reduction, 4D Poisson summation, 3-point and 4-point (S^3 link) PSD kernels,
+      and kernel-checked Putinar SOS certificates across all eight domains.
+  - title: "New upper bounds on sphere packings I"
+    authors:
+      - "Henry Cohn"
+      - "Noam Elkies"
+    id: "doi:10.4007/annals.2003.157.689"
+    type: "paper"
+    location: "Ann. of Math. 157 (2003), 689-714"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational two-point linear-programming framework and periodic packing reduction."
+  - title: "New upper bounds for kissing numbers from semidefinite programming"
+    authors:
+      - "Christine Bachoc"
+      - "Frank Vallentin"
+    id: "doi:10.1090/s0894-0347-07-00589-9"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 21 (2008), 909-924 (arXiv:math/0608426)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Three-point spherical angular SDP kernel for kissing numbers; this formalization
+      adapts the S^3-link kernel to a smooth-tapered spherical shell for four-point
+      packing bounds in R^4.
+  - title: "Positive polynomials on compact semi-algebraic sets"
+    authors:
+      - "Mihai Putinar"
+    id: "doi:10.1512/iumj.1993.42.42045"
+    type: "paper"
+    location: "Indiana Univ. Math. J. 42 (1993), 969-984"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Weighted sum-of-squares representation for positive polynomials on compact semialgebraic sets."
+  - title: "Upper bounds for packings of spheres of several radii"
+    authors:
+      - "David de Laat"
+      - "Fernando Mario de Oliveira Filho"
+      - "Frank Vallentin"
+    id: "doi:10.1017/fms.2014.24"
+    type: "paper"
+    location: "Forum of Mathematics, Sigma 2 (2014)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Semidefinite programming upper bounds for sphere packings."
+  - title: "Three-point bounds for sphere packing"
+    authors:
+      - "Henry Cohn"
+      - "David de Laat"
+      - "Andrew Salmon"
+    id: "https://arxiv.org/abs/2206.15373"
+    type: "paper"
+    location: "arXiv:2206.15373 (2022)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Truncated three-point semidefinite programming bound for sphere packing in R^d."
+  - title: "Sphere packing density in R^4 (teorth/optimizationproblems constant 36a)"
+    id: "https://teorth.github.io/optimizationproblems/constants/36a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/36a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem specification and benchmark table for the 4D sphere packing density C_36a."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Human author G. Du designed the mathematical framework (coupled 2-, 3-, and
+        4-point S^3-link bound, eight-domain decomposition, and rational scale choice),
+        audited the problem statement and boundary hypotheses, and reviewed and verified
+        the final builds. Automated tooling and AI coding assistants were used for
+        offline numerical SDP witness search, exact rational Cholesky factor extraction,
+        and drafting Lean 4.36.0 proof scripts and sharded certificate modules checked
+        by the Lean kernel.
+
+status:
+  scope: >-
+    Proof of SpherePacking4DC36a.spherePackingDensity4D <= ENNReal.ofReal (targetUpperBound : ℝ)
+    in Lean 4.36.0 module format without native_decide or custom axioms, where
+    Solution does not import Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SpherePacking4DC36a.spherePackingDensity4D_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    None for the optimal density Delta_4. Challenge.lean defines the Lebesgue-measure
+    upper sphere packing density in R^4 = EuclideanSpace R (Fin 4) using Mathlib's volume
+    measure, taking the supremum over ball centers p in R^4 (which is at least as large
+    as the origin-centered upper density for any given packing and yields the same
+    supremum Delta_4 over all packings).
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
+
+alignment:
+  namespace: "SpherePacking4DC36a"
+  statements:
+    - source: "4D sphere packing density upper bound Delta_4 <= 627283/1000000"
+      lean: "SpherePacking4DC36a.spherePackingDensity4D_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves spherePackingDensity4D <= ENNReal.ofReal (targetUpperBound : ℝ) with targetUpperBound = 627283/1000000."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0.
